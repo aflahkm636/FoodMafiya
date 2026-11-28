@@ -1,14 +1,32 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ALIASES } from "./src/data/data.js";
 
 /* Old brand links (ALIASES in src/data/data.js) as permanent redirects */
 const aliasRules = Object.entries(ALIASES).map(([from, to]) => ({ source: `/brand/${from}`, destination: `/brand/${to}`, permanent: true }));
 
-export default defineConfig({
-  plugins: [react()],
+/* npm run preview only: answer unknown addresses with dist/404.html (status 404), like the hosts do */
+const preview404 = {
+  name: "preview-404",
+  configurePreviewServer(server) {
+    const out = server.config.build.outDir;
+    server.middlewares.use((req, res, next) => {
+      const p = decodeURIComponent(req.url.split(/[?#]/)[0]);
+      const tries = p === "/" ? ["index.html"] : [p, p + ".html", join(p, "index.html")];
+      if (tries.some((t) => { try { return statSync(join(out, t)).isFile(); } catch { return false; } })) return next();
+      res.statusCode = 404;
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.end(readFileSync(join(out, "404.html")));
+    });
+  },
+};
+
+export default defineConfig(({ isPreview }) => ({
+  plugins: [react(), preview404],
+  /* npm run preview: behave like the real hosts (unknown address -> 404.html), not like a single-page app */
+  appType: isPreview ? "mpa" : "spa",
   ssgOptions: {
     entry: "src/main.jsx",
     /* flat: /brands -> brands.html, /brand/umamie -> brand/umamie.html, /404 -> 404.html.
@@ -37,4 +55,4 @@ export default defineConfig({
       writeFileSync(join(dir, "vercel.json"), JSON.stringify({ cleanUrls: true, trailingSlash: false, redirects: aliasRules }, null, 2) + "\n");
     },
   },
-});
+}));

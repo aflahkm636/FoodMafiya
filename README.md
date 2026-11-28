@@ -7,7 +7,7 @@ The Food Mafiya Hospitality website, rebuilt in React with the same design, cont
 - **GSAP 3.12.5 + ScrollTrigger** and **Lenis 1.1.13** run the animations and smooth scrolling, with the same settings as the original.
 - All the styling is still the one file `src/styles/style.css`, unchanged from the original.
 
-> **Status:** the shared layout (navbar, mobile menu, footer, order drawer) and the Home page are done. Brands, brand menus, awards, vision, founder, contact, privacy and terms are next. Until then those links show the "not on the menu" page.
+Pages: `/` (home), `/brands`, `/brand/<slug>` (12 menus, e.g. `/brand/umamie`), `/awards`, `/vision`, `/founder`, `/contact`, `/privacy`, `/terms`, plus a "not on the menu" 404 page. `MIGRATION_INVENTORY.md` lists everything that was checked against the original, and every intentional difference.
 
 ---
 
@@ -34,7 +34,7 @@ Everything in `dist/` is the website. Upload that folder (see **Deploying** belo
 
 | File in `dist/` | What it does |
 |---|---|
-| `index.html`, `404.html` (more pages as they're ported) | One finished HTML file per page |
+| `index.html`, `brands.html`, `brand/umamie.html` … `terms.html` | One finished HTML file per page (21 in total) |
 | `404.html` | Shown for any address that doesn't exist (all three hosts use it automatically) |
 | `_redirects` | Old brand links → new ones, for Cloudflare Pages and Netlify (made from `ALIASES` in `src/data/data.js`) |
 | `vercel.json` | The same redirects for Vercel, plus clean addresses (`/brands` instead of `/brands.html`) |
@@ -52,7 +52,7 @@ Everything in `dist/` is the website. Upload that folder (see **Deploying** belo
 | Licence numbers (hero ticker, footer, awards page) | `src/data/data.js` (`LICENSES`) |
 | All 12 brand menus, dishes and prices | `src/data/data.js` (`BRANDS`) |
 | Certificate list | `src/data/data.js` (`AWARDS`) |
-| Old brand links that should go to a renamed brand | `src/data/data.js` (`ALIASES`) |
+| Old brand links that should go to a renamed brand | `src/data/data.js` (`ALIASES`, e.g. `"snack-bite": "biriyanees"` if Snack Bite's page is ever retired) |
 | Certificate images | Put the files in `public/assets/awards/`, named as listed in `AWARDS` |
 | Founder photo | Save it as `public/assets/founder.jpg` |
 | Logos and the share image | `public/assets/logos/`, `public/assets/og.png` |
@@ -143,7 +143,13 @@ foodmafiya-react/
     ├── lib/                whatsapp.js (every WhatsApp link), format.js, motion.js (Lenis + GSAP setup), text.js
     ├── hooks/              usePageMotion (all scroll animations), useLenis, usePanel (drawer/modals), useMobileMenu
     ├── components/         Layout, Navbar, MobileMenu, Footer, OrderDrawer, Marquee, LicenceTicker, Seo, forms…
-    └── pages/              Home, NotFound (more to come)
+    └── pages/              Home, Brands, Brand, Awards, Vision, Founder, Contact, Privacy, Terms, NotFound
 ```
+
+`_compare/` holds the screenshots and Lighthouse reports from checking the port against the original. Git ignores it, so it's never uploaded and you can delete it any time.
+
+### Undoing a change
+
+The project uses git, with one commit per stage of the port (`git log --oneline` lists them). To throw away edits you haven't committed: `git restore .`. To go back to an earlier stage: `git checkout <commit-id>` (and `git checkout main` to return).
 
 Motion rules are the same as the original: with "reduce motion" switched on in the device settings, there is no smooth scrolling and no scroll animation (the marquees still move slowly). Phones and laptops with 4 or fewer CPU cores or 3 GB or less memory, or with data saver on, skip smooth scrolling and parallax.
