@@ -8,6 +8,8 @@ import Awards from "./pages/Awards.jsx";
 import Vision from "./pages/Vision.jsx";
 import Founder from "./pages/Founder.jsx";
 import Contact from "./pages/Contact.jsx";
+import Privacy from "./pages/Privacy.jsx";
+import Terms from "./pages/Terms.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 const page = (path, Comp, file) => ({ path, element: <Comp />, entry: `src/pages/${file}.jsx` });
@@ -25,6 +27,8 @@ export const routes = [
       page("vision", Vision, "Vision"),
       page("founder", Founder, "Founder"),
       page("contact", Contact, "Contact"),
+      page("privacy", Privacy, "Privacy"),
+      page("terms", Terms, "Terms"),
       page("404", NotFound, "NotFound"), // prerendered as 404.html
       { path: "*", element: <NotFound /> },
     ],
