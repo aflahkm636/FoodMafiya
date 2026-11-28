@@ -48,7 +48,17 @@ export function usePageMotion(scope, dependencies = []) {
         .from(".hero-photo img", { scale: 1.35, duration: 1.6, ease: "expo.out" }, 0.1)
         .from(".hero-sticker", { scale: 0, rotate: -40, duration: 0.9, ease: "back.out(1.6)" }, 0.7)
         .from(".hero-ticker", { yPercent: 100, opacity: 0, duration: 0.8 }, 0.6);
-      if (!lowEnd) gsap.to(".hero-sticker", { rotate: 350, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      /* Scroll spin. Fixed (bug 8): it used to tween the same `rotate` as the entrance above, so it
+         started from -40° instead of the resting -10° and the sticker jumped on the first scroll.
+         It now drives the separate CSS `rotate` property (0 → 360°), which adds to the transform:
+         resting angle -10°, end angle 350°, same as intended, and no conflict with the entrance. */
+      const sticker = $(".hero-sticker");
+      if (!lowEnd && sticker) {
+        const spin = { deg: 0 };
+        gsap.to(spin, { deg: 360, ease: "none", onUpdate: () => { sticker.style.rotate = spin.deg + "deg"; },
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+        undo.push(() => { sticker.style.rotate = ""; });
+      }
     }
     // Page titles on inner pages
     $$(".page-hero h1").forEach((h) => {
