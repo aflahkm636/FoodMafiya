@@ -1,0 +1,8 @@
+# Netlify: used when the site is built from a Git repository.
+# (If you drag and drop the dist/ folder instead, dist/_redirects and dist/404.html do the same job.)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
