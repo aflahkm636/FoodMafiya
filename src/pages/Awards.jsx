@@ -43,11 +43,13 @@ export default function Awards() {
 
         <section className="section" style={{ paddingTop: 24 }} aria-label="Certificates">
           <div className="wrap">
-            {/* Certificate images go in public/assets/awards/ (file names are listed in src/data/data.js under AWARDS) */}
+            {/* Certificate images go in public/assets/awards/ (file names are listed in src/data/data.js under AWARDS).
+                The frame is always 4:3 (.aw-frame in style.css, plus width/height here), so the layout never moves
+                while an image or its "coming soon" placeholder loads. Any image shape is cropped to fit. */}
             <div className="award-grid rise" id="awards">
               {AWARDS.map((aw, i) => (
                 <button className="award" type="button" data-i={i} aria-haspopup="dialog" key={aw.img} onClick={(e) => lb.open(e.currentTarget)}>
-                  <span className="aw-frame"><FallbackImg src={asset(aw.img)} alt={aw.title} loading="lazy" icon="scroll" fallback="certificate image coming soon" /></span>
+                  <span className="aw-frame"><FallbackImg src={asset(aw.img)} alt={aw.title} width="800" height="600" loading="lazy" icon="scroll" fallback="certificate image coming soon" /></span>
                   <span className="aw-body">
                     <span className="aw-kind">{aw.kind + (aw.year ? ` · ${aw.year}` : "")}</span>
                     <h3>{aw.title}</h3>
