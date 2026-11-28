@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { writeFileSync } from "node:fs";
+import { readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ALIASES } from "./src/data/data.js";
 
@@ -20,7 +20,12 @@ export default defineConfig({
       const keep = [/<meta charset="UTF-8">\s*/, /<meta name="viewport"[^>]*>\s*/];
       const found = keep.map((re) => (html.match(re) || [""])[0]);
       keep.forEach((re) => (html = html.replace(re, "")));
-      return html.replace("<head>", "<head>" + found.map((s) => s.trim()).join(""));
+      html = html.replace("<head>", "<head>" + found.map((s) => s.trim()).join(""));
+      /* The app script imports the React runtime chunk (client-*.js). Preload it, so it downloads
+         straight away instead of queuing behind the page's images (it delays hydration otherwise). */
+      const chunks = readdirSync("dist/assets").filter((f) => /^client-.*\.js$/.test(f));
+      const preload = chunks.map((f) => `<link rel="modulepreload" crossorigin href="/assets/${f}">`).join("");
+      return html.replace(/(<script type="module"[^>]*src="\/assets\/app-[^"]+"[^>]*><\/script>)/, `$1${preload}`);
     },
     /* Host config written into dist/, so dist/ can be uploaded to any of the three hosts unchanged */
     onFinished(dir) {
