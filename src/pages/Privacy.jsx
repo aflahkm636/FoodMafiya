@@ -14,7 +14,7 @@ export default function Privacy() {
         <h2>what we collect</h2>
         <ul>
           <li>Catering enquiries: the name, phone number, event date, headcount and message you type. These go to us over WhatsApp only when you press send in WhatsApp.</li>
-          <li>Offers list: your email address, only after you tick the consent box.</li>
+          <li>Offers list: your email address, only after you tick the consent box. It reaches us over WhatsApp only when you press send in WhatsApp.</li>
         </ul>
         <h2>how we use it</h2>
         <p>We use these details to reply to your enquiry and, if you joined the offers list, to email you offers. We don't sell or share them.</p>

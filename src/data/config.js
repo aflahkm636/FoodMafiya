@@ -35,7 +35,7 @@ export const FM = (() => {
     instagram: "https://www.instagram.com/",    // TODO: your Instagram page
     facebook: "https://www.facebook.com/",      // TODO: your Facebook page
     /* Newsletter: paste a form endpoint (Mailchimp, Brevo, Formspree...) that accepts a POST
-       with an "email" field. Left empty, the form opens the visitor's email app instead. */
+       with an "email" field. Left empty, the form opens WhatsApp with the email filled in (like the other forms). */
     newsletterEndpoint: "",
     fssai: "XXXXXXXXXXXXXX",                    // TODO: FSSAI licence number (shown in the footer)
     gstin: "XXXXXXXXXXXXXXX",                   // TODO

@@ -22,6 +22,9 @@ export const MSG = {
   /* Home page catering form (d = name, phone, date, headcount, message) */
   catering: (d) => [`*Catering / bulk order enquiry*`, ``, `Name: ${d.name}`, `Phone: ${d.phone}`, `Event date: ${d.date}`, `Headcount: ${d.headcount}`, d.message ? `\n${d.message}` : ""].join("\n"),
 
+  /* Home page offers sign-up */
+  newsletter: (email) => [`*Offers list sign-up*`, ``, `Email: ${email}`, ``, `Please add me to the Food Mafiya offers list and send my 10% code for my first direct order.`].join("\n"),
+
   /* Contact page form (d = name, phone, email, type, brand, message) */
   contact: (d) => [`*Website enquiry*`, ``, `Name: ${d.name}`, `Phone: ${d.phone}`, d.email ? `Email: ${d.email}` : null, `Enquiry: ${d.type}`, d.brand ? `Brand: ${d.brand}` : null, ``, d.message].filter((x) => x !== null).join("\n"),
 };

@@ -1,6 +1,10 @@
-/* Newsletter (renderHome in js/main.js). With no endpoint in config it opens an email instead. */
+/* Newsletter (renderHome in js/main.js).
+   Changed (bug 9): with no endpoint in config, the sign-up now goes to WhatsApp like the other forms
+   (it used to open the visitor's email app and claim success even when none opened).
+   The confirmation only shows once the WhatsApp tab has actually opened. */
 import { useRef, useState } from "react";
 import { site } from "../data/config.js";
+import { waLink, MSG } from "../lib/whatsapp.js";
 
 export default function NewsletterForm() {
   const form = useRef(null), email = useRef(null), consent = useRef(null);
@@ -15,16 +19,23 @@ export default function NewsletterForm() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) { setInvalid("true"); say("Please enter a valid email address.", false); email.current.focus(); return; }
     setInvalid("false");
     if (!consent.current.checked) { say("Please tick the box so we can email you.", false); consent.current.focus(); return; }
+
+    if (!site.newsletterEndpoint) {
+      /* No "noopener" here: with it, window.open always returns null and we couldn't tell whether
+         WhatsApp opened. The opener link is cut straight after instead. */
+      const win = window.open(waLink(MSG.newsletter(value)), "_blank");
+      if (!win) { say(`WhatsApp didn't open. Please allow pop-ups for this site, or message us on WhatsApp at ${site.phone}.`, false); return; }
+      try { win.opener = null; } catch { /* already cross-origin */ }
+      say("WhatsApp opened with your email. Press send there and we'll reply with your 10% code.", true);
+      form.current.reset();
+      return;
+    }
+
     setBusy(true);
     try {
-      if (site.newsletterEndpoint) {
-        const r = await fetch(site.newsletterEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ email: value }) });
-        if (!r.ok) throw new Error(r.status);
-        say("You're in. Your 10% code is on its way to your inbox.", true);
-      } else {
-        location.href = `mailto:${site.email}?subject=${encodeURIComponent("Sign me up for offers")}&body=${encodeURIComponent("Please add " + value + " to the Food Mafiya offers list.")}`;
-        say("Almost there. Send the email that just opened and we'll reply with your code.", true);
-      }
+      const r = await fetch(site.newsletterEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ email: value }) });
+      if (!r.ok) throw new Error(r.status);
+      say("You're in. Your 10% code is on its way to your inbox.", true);
       form.current.reset();
     } catch (err) { say("That didn't go through. Please try again in a minute.", false); }
     finally { setBusy(false); }
