@@ -5,6 +5,7 @@ import Home from "./pages/Home.jsx";
 import Brands from "./pages/Brands.jsx";
 import BrandRoute, { getStaticPaths as brandPaths } from "./pages/Brand.jsx";
 import Awards from "./pages/Awards.jsx";
+import Vision from "./pages/Vision.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 const page = (path, Comp, file) => ({ path, element: <Comp />, entry: `src/pages/${file}.jsx` });
@@ -19,6 +20,7 @@ export const routes = [
       page("brands", Brands, "Brands"),
       { path: "brand/:slug", element: <BrandRoute />, entry: "src/pages/Brand.jsx", getStaticPaths: brandPaths },
       page("awards", Awards, "Awards"),
+      page("vision", Vision, "Vision"),
       page("404", NotFound, "NotFound"), // prerendered as 404.html
       { path: "*", element: <NotFound /> },
     ],
