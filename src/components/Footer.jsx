@@ -34,14 +34,14 @@ export default function Footer() {
             <li><Link to={CATERING} state={{ smooth: true }}>catering &amp; bulk</Link></li></ul></div>
           <div className="foot-col foot-contact"><h2 className="foot-h">find us</h2>
             <address>
-              <span>{a.street}, {a.locality} {a.postalCode}</span>
+              <span>{`${a.street}, ${a.locality} ${a.postalCode}`}</span>
               <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </address><Socials /></div>
         </div>
         <p className="wordmark" aria-hidden="true">food mafiya</p>
         <div className="legal">
-          <span>© 2026 {site.legalName}</span>
+          <span>{`© 2026 ${site.legalName}`}</span>
           <span>{licenceText()}</span>
           <span className="legal-links"><Link to="/privacy">privacy policy</Link><Link to="/terms">terms</Link></span>
         </div>

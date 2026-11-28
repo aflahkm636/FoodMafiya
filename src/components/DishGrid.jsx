@@ -27,10 +27,10 @@ export function DishGrid({ onOpen }) {
             <button className="dish-card" type="button" data-dish={d.id} aria-haspopup="dialog" onClick={(e) => onOpen(e.currentTarget)}>
               <span className="dc-photo">
                 <img {...imgProps(d.photo, "(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw", [480, 700, 1000])} width="700" height="700" loading="lazy" alt={d.alt} />
-                <span className="badge"><Icon id="clock" className="ic" />ready in {d.minutes} min</span>
+                <span className="badge"><Icon id="clock" className="ic" />{`ready in ${d.minutes} min`}</span>
               </span>
               <span className="dc-name">{d.name}<svg className="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              <span className="dc-brand"><span className={"vmark " + (d.veg ? "veg" : "nonveg")} role="img" aria-label={d.veg ? "Vegetarian" : "Non-vegetarian"}></span>from {b.name}</span>
+              <span className="dc-brand"><span className={"vmark " + (d.veg ? "veg" : "nonveg")} role="img" aria-label={d.veg ? "Vegetarian" : "Non-vegetarian"}></span>{`from ${b.name}`}</span>
             </button>
           </li>
         );
@@ -51,16 +51,16 @@ export function DishModal({ dm }) {
           {d && <>
             <p className="eyebrow">signature dish</p>
             <h2 id="dmTitle">{d.name}</h2>
-            <p className="dm-from">from {b.name.toLowerCase()}</p>
+            <p className="dm-from">{`from ${b.name.toLowerCase()}`}</p>
             <p className="dm-desc">{d.desc}</p>
             <dl className="dm-facts">
               <div><dt>Spice level</dt><dd className="chilli-meter">{[1, 2, 3].map((n) => <Chilli key={n} on={n <= d.spice} />)}<span className="sr-only">{SPICE[d.spice]}</span></dd></div>
-              <div><dt>Ready in</dt><dd>{d.minutes} min</dd></div>
+              <div><dt>Ready in</dt><dd>{`${d.minutes} min`}</dd></div>
               <div><dt>Type</dt><dd><span className={"vmark " + (d.veg ? "veg" : "nonveg")} aria-hidden="true"></span>{d.veg ? "Veg" : "Non-veg"}</dd></div>
               <div><dt>Kitchen</dt><dd>{b.name}</dd></div>
             </dl>
             <div className="bc-actions"><OrderButtons brand={b} cls="pill" /></div>
-            <Link className="link-under" to={`/brand/${b.menu || b.slug}`}>see the full {b.name} menu</Link>
+            <Link className="link-under" to={`/brand/${b.menu || b.slug}`}>{`see the full ${b.name} menu`}</Link>
           </>}
         </div>
       </div>

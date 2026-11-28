@@ -103,7 +103,7 @@ export default function Home() {
                   <article className="brand-card" style={accentVars(b)} aria-labelledby={`b-${b.slug}`}>
                     <div className="bc-photo">
                       <img {...imgProps(b.photo, "(min-width: 960px) 40vw, 84vw")} width="800" height="500" loading="lazy" alt={b.alt} />
-                      {b.formerly && <span className="bc-tag">formerly {b.formerly.toLowerCase()}</span>}
+                      {b.formerly && <span className="bc-tag">{`formerly ${b.formerly.toLowerCase()}`}</span>}
                     </div>
                     <div className="bc-body">
                       <h3 className="bc-name" id={`b-${b.slug}`}><Link to={`/brand/${b.menu || b.slug}`}>{b.name.toLowerCase()}</Link></h3>
