@@ -1,8 +1,9 @@
 /* All 12 brands (brands.html): logo marquee, category tabs, brand grid */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { BRANDS } from "../data/data.js";
 import { words } from "../lib/text.js";
+import { gsap, env } from "../lib/motion.js";
 import { usePageMotion } from "../hooks/usePageMotion.js";
 import { BrandLogo, Flags } from "../components/BrandBits.jsx";
 import Marquee from "../components/Marquee.jsx";
@@ -14,8 +15,19 @@ const CATS = ["All", ...new Set(BRANDS.map((b) => b.category))];
 export default function Brands() {
   const scope = useRef(null);
   usePageMotion(scope);
-  const [cat, setCat] = useState("All"); // default tab; switching re-renders instantly (no transition, as before)
+  const [cat, setCat] = useState("All"); // default tab
   const shown = BRANDS.map((b, i) => ({ b, i })).filter(({ b }) => cat === "All" || b.category === cat);
+
+  /* Tab switch: short fade-in of the new cards (bug 7). 0.25 s, power3.out = the site's --ease-out.
+     Not on first load, and not with reduced motion (the grid then swaps instantly). */
+  const grid = useRef(null), shownCat = useRef(cat);
+  useEffect(() => {
+    if (shownCat.current === cat) return;
+    shownCat.current = cat;
+    if (env().reduce || !grid.current) return;
+    const t = gsap.fromTo(grid.current, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power3.out", clearProps: "opacity" });
+    return () => t.kill();
+  }, [cat]);
 
   return (
     <>
@@ -57,7 +69,7 @@ export default function Brands() {
             <div className="tabs" id="cats" role="group" aria-label="Filter brands by category">
               {CATS.map((c) => <button type="button" key={c} aria-pressed={String(c === cat)} data-cat={c} onClick={() => setCat(c)}>{c.toLowerCase()}</button>)}
             </div>
-            <div className="all-grid" id="allGrid">
+            <div className="all-grid" id="allGrid" ref={grid}>
               {shown.map(({ b, i }) => (
                 <Link className="ab-card" to={`/brand/${b.slug}`} key={b.slug}>
                   <div className="logo-tile" style={{ "--bg": b.bg }}><Flags b={b} /><BrandLogo b={b} /></div>
