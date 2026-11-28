@@ -341,3 +341,44 @@ Found while porting (not in section 8):
 | 14 | Privacy/terms didn't load DM Sans 500, which the nav links use | Nav links looked lighter on those two pages | Resolved by I8 (one font set for all pages) |
 | 15 | Logo PNGs are very large (foodmafiya.png 694 KB, biriyanees.png 521 KB, vegandco.png 515 KB) for ~280 px tiles | Slow Brands and brand pages on mobile data; lowers simulated Lighthouse scores | Open: export them as ~30–60 KB WebP/PNG (same file names) |
 | 16 | Awards: certificate placeholders replace the images after load | Layout shift (Lighthouse CLS 0.355 in one original run) | Kept as is |
+
+## 15. Fixes after the port (approved 2026-11-28), one commit each
+
+| Bug | Fix | Commit | Verified |
+|---|---|---|---|
+| 15 | Logos compressed: foodmafiya.png 694→50 KB, biriyanees.png 521→37 KB, vegandco.png 515→53 KB, umamie-wide.png 145→43 KB. Same names, 600–640 px wide (2× the largest display), reduced palette. The originals were fully opaque (no transparent pixels), so nothing was lost there. umamie.png (42 KB) and foodmafiya-nav.png (41 KB) were already in range. Full-size originals in `_compare/original-logos/`. | `1f5462c` | Side-by-side sheet `_compare/original-logos/side-by-side.png`; page diffs 0.04–0.33 %, only logo edges |
+| 10 | Favicon: the hat, knife and fork from the Food Mafiya logo on its yellow. `favicon.ico` (16/32/48), `favicon-32x32.png`, 180 px `apple-touch-icon.png`. | `0607d69` | Preview `_compare/favicon-preview.png` |
+| 8 | Hero sticker: the scroll spin drives the CSS `rotate` property (0→360°) instead of the same transform rotation as the entrance. Rests at -10°, ends at 350°. | `1cb1131` | Angle at scroll 0/2/10/40 px: original -10 → **-39** → -36 → -25 (jump); React -10 → -9.3 → -6.5 → 3.8 (smooth) |
+| 9 | Newsletter (no endpoint configured) opens WhatsApp to the site number with: `*Offers list sign-up*` / `Email: …` / `Please add me to the Food Mafiya offers list and send my 10% code for my first direct order.` The success text only shows once the WhatsApp tab has opened; if pop-ups are blocked it says so, gives the number and keeps the form filled in. Privacy page line and config comment updated. | `73fa900` | Both paths tested; exact URL checked |
+| 13 | The shared scrim owns its hide timer; showing it cancels a pending hide. | `5b32f4d` | Drawer → Esc → dish popup after 150/400/900 ms: original loses the backdrop at 150 and 400 ms; React keeps it every time; scrim click still closes |
+| 16 | Certificate `<img>` gets width/height (4:3) on top of the 4:3 `.aw-frame`. | `d65bc83` | Throttled 3G, 3 runs: original CLS 0.32–0.40 (licence section pushed down by the JS-built grid); React 0.007 with images missing and with images present (web-font text reflow only) |
+| 7 | Brands tabs: 0.25 s opacity fade-in of the new cards, `power3.out` (= `--ease-out`); not on first load; none with reduced motion. | `38ae782` | Sampled opacity 0.59 → 0.87 → 0.98 → 1.00 within ~200 ms; reduced motion stays at 1.00 |
+| 6, 11 | `npm run build` ends with a yellow "BEFORE GOING LIVE" warning while `site.url` is the placeholder or any home-page brand still has a search-style Swiggy/Zomato link. README opens with a go-live checklist. | `4b3566b` | Warning lists the domain and all 5 brands for both apps |
+
+Status of the section 14 list after this round: 4, 5, 7, 8, 9, 10, 13, 14, 15, 16 fixed; 6 and 11 waiting for the real domain and links (build warns); 12 not applicable.
+
+## 16. Re-check after the fixes, 2026-11-28
+
+| Check | Result |
+|---|---|
+| Screenshots, 21 pages × 4 widths | Page heights identical everywhere except Privacy (+27 px from the new offers-list sentence, bug 9). Differences: Home 0.02–0.05 % (sticker now at its correct resting angle after scrolling back up, bug 8, plus photo noise); Brands 0.12–0.33 % and brand pages 0.04–0.17 % (compressed logo edges); Awards, Vision, Founder, Contact 0 %; Terms 0–0.09 % (nav font weight, I8) |
+| Home behaviour (drawer, dish popup, catering, newsletter validation, anchors, menu) | Same results as before; only the 4 known differences (URL format, I5, I6) |
+| 12 brand pages (popup, sizes, qty, total, WhatsApp, filters, search, links) | 144 checks identical; the other 12 are whitespace-only text reads, as before |
+| Deep link, unknown brand 404, alias redirect (direct 301 and in-app) | Pass |
+| Awards lightbox, Contact form + map, Brands tabs, Founder links, legal pages without motion | Identical / pass |
+| Back and forward across 5 routes | Correct pages and titles, no duplicated animations, no errors (Puppeteer's own `goBack()` helper timed out waiting for a full navigation on these in-page navigations; tested with `history.back()/forward()` instead) |
+| ScrollTrigger count over 4 rounds of home ↔ 404 | Constant (10 / 1) |
+| Console | Clean apart from the expected 404s for the missing certificate images and founder photo |
+| Build output | No debug global in the production bundle; go-live warning printed |
+
+**Lighthouse (mobile, gzip, same local server for both).**
+
+| Page | Original perf | React perf | Notes |
+|---|---|---|---|
+| Brands | 90 | **89** | was 69–72 before the logo compression |
+| Brand (Umamie) | 76 | 92 | |
+| Awards | 95–99 | 92–95 | CLS 0.063 in 1 of 4 runs from the `<h1>` reflowing when the web font loads; 0 in the others |
+| Contact | 92 | 94 | |
+| Home | 68–75 | 59–63 | LCP equal (4.8 s). The gap is Total Blocking Time (React ~490–630 ms vs ~260–470 ms): one ~580 ms task in which React hydrates the whole Home page. Not caused by these fixes. Splitting the JavaScript per page and hydrating less at once would reduce it; not done, pending your go-ahead. |
+
+Accessibility, Best Practices and SEO are unchanged and equal to the original on every page.
