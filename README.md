@@ -1,5 +1,19 @@
 # Food Mafiya website (React)
 
+## ✅ Before going live
+
+The site works as it is, but these are still stand-ins. `npm run build` prints a yellow warning while the first two are left.
+
+- [ ] **Real domain.** Set `url` in `src/data/config.js` (now `https://www.foodmafiya.in/`). Share previews, canonical links and Google's business details all use it.
+- [ ] **Real Swiggy and Zomato links for all 5 home-page brands.** In `src/data/config.js`, replace each brand's `swiggy:` and `zomato:` search with the outlet's own page: Umamie Multicuisine, Food Mafia, Smokecut & Co, Veg & Co, Biriyani & More.
+- [ ] **Certificate images.** Save them in `public/assets/awards/` with the names listed under `AWARDS` in `src/data/data.js` (`fssai.jpg`, `gst.jpg`, `incorporation.jpg`, `udyam.jpg`, `trade-licence.jpg`). Until then each card shows "certificate image coming soon".
+- [ ] **Founder photo.** Save it as `public/assets/founder.jpg` (portrait, 4:5, at least 880 × 1100). Also replace the placeholder name and bio in `src/pages/Founder.jsx`.
+- [ ] **Our own dish photos.** Every food photo is an Unsplash stand-in. Put your photos in `public/assets/food/` and change the `photo:` / `img:` values in `src/data/config.js` (home page) and `src/data/data.js` (menus), e.g. `"assets/food/butter-chicken.webp"`.
+
+Then run `npm run build` again and upload `dist/` (see **Deploying** below).
+
+---
+
 The Food Mafiya Hospitality website, rebuilt in React with the same design, content and behaviour as the original HTML site in `../foodmafiya/`.
 
 - **Vite 8** builds the site, **React 19** draws the pages, **React Router 6** handles the links between pages.
@@ -55,7 +69,8 @@ Everything in `dist/` is the website. Upload that folder (see **Deploying** belo
 | Old brand links that should go to a renamed brand | `src/data/data.js` (`ALIASES`, e.g. `"snack-bite": "biriyanees"` if Snack Bite's page is ever retired) |
 | Certificate images | Put the files in `public/assets/awards/`, named as listed in `AWARDS` |
 | Founder photo | Save it as `public/assets/founder.jpg` |
-| Logos and the share image | `public/assets/logos/`, `public/assets/og.png` |
+| Logos and the share image | `public/assets/logos/`, `public/assets/og.png` (keep logos around 30–60 KB; the full-size originals are in `_compare/original-logos/`) |
+| Browser-tab icon | `public/favicon.ico`, `public/favicon-32x32.png`, `public/apple-touch-icon.png` |
 | Colours and fonts | The variables at the top of `src/styles/style.css` |
 | Text of WhatsApp messages | `src/lib/whatsapp.js` |
 | Navbar, mobile menu, footer, order drawer | `src/components/` (`Navbar.jsx`, `MobileMenu.jsx`, `Footer.jsx`, `OrderDrawer.jsx`) |
@@ -63,7 +78,7 @@ Everything in `dist/` is the website. Upload that folder (see **Deploying** belo
 
 The navbar and footer now live in `src/components/` and appear on every page automatically.
 
-**Before going live:** set `url` in `src/data/config.js` to the real domain (it's used for share previews, canonical links and Google's business details), then build again.
+Before publishing, go through the **Before going live** checklist at the top of this file.
 
 ---
 

@@ -3,6 +3,25 @@ import react from "@vitejs/plugin-react";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ALIASES } from "./src/data/data.js";
+import { site, brands } from "./src/data/config.js";
+
+/* ---------- "Before going live" warning, printed at the end of every npm run build ----------
+   PLACEHOLDER_URL is the stand-in domain the site was built with. If it turns out to be the real
+   domain, set PLACEHOLDER_URL to "" to silence that line. */
+const PLACEHOLDER_URL = "https://www.foodmafiya.in/";
+function goLiveWarnings() {
+  const out = [];
+  if (PLACEHOLDER_URL && site.url === PLACEHOLDER_URL) out.push(`site.url is still the placeholder ${PLACEHOLDER_URL} (used for share previews, canonical links and Google business details)`);
+  const swiggy = brands.filter((b) => /swiggy\.com\/search/.test(b.swiggy)).map((b) => b.name);
+  const zomato = brands.filter((b) => /zomato\.com\/[^/]+\/restaurants\?q=/.test(b.zomato)).map((b) => b.name);
+  if (swiggy.length) out.push(`Swiggy link is a search, not your outlet page: ${swiggy.join(", ")}`);
+  if (zomato.length) out.push(`Zomato link is a guessed search, not your outlet page: ${zomato.join(", ")}`);
+  if (!out.length) return;
+  const y = (t) => "\x1b[33m" + t + "\x1b[0m", bold = (t) => "\x1b[1m" + t + "\x1b[22m";
+  console.log("\n" + y(bold("⚠  BEFORE GOING LIVE: placeholders in src/data/config.js")));
+  out.forEach((l) => console.log(y("   • " + l)));
+  console.log(y('   The site builds and works, but fix these before publishing. See "Before going live" in README.md.') + "\n");
+}
 
 /* Old brand links (ALIASES in src/data/data.js) as permanent redirects */
 const aliasRules = Object.entries(ALIASES).map(([from, to]) => ({ source: `/brand/${from}`, destination: `/brand/${to}`, permanent: true }));
@@ -47,6 +66,7 @@ export default defineConfig(({ isPreview }) => ({
     },
     /* Host config written into dist/, so dist/ can be uploaded to any of the three hosts unchanged */
     onFinished(dir) {
+      goLiveWarnings();
       // Cloudflare Pages + Netlify: redirects file (404.html is picked up automatically by both)
       writeFileSync(join(dir, "_redirects"),
         "# Generated from ALIASES in src/data/data.js by npm run build\n" +
