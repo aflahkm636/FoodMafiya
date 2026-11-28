@@ -22,7 +22,9 @@ export function usePanel({ onOpen, onClose, backdrop = false } = {}) {
     if (!openRef.current) return;
     openRef.current = false;
     setIsOpen(false); scrim.setOpen(false); setActive(false);
-    timer.current = setTimeout(() => { setHidden(true); scrim.setHidden(true); }, env().reduce ? 0 : 600);
+    const delay = env().reduce ? 0 : 600;
+    timer.current = setTimeout(() => setHidden(true), delay);
+    scrim.hideLater(delay);
     unlockScroll();
     cb.current.onClose && cb.current.onClose();
     lastFocus.current && lastFocus.current.focus && lastFocus.current.focus({ preventScroll: true });
@@ -32,7 +34,7 @@ export function usePanel({ onOpen, onClose, backdrop = false } = {}) {
     clearTimeout(timer.current);
     lastFocus.current = trigger || document.activeElement;
     cb.current.onOpen && cb.current.onOpen(trigger);
-    setHidden(false); scrim.setHidden(false); scrim.setOnClick(close);
+    setHidden(false); scrim.show(close);
     openRef.current = true; setActive(true);
     requestAnimationFrame(() => requestAnimationFrame(() => { setIsOpen(true); scrim.setOpen(true); }));
     lockScroll();
@@ -47,7 +49,7 @@ export function usePanel({ onOpen, onClose, backdrop = false } = {}) {
   }, [active, close]);
 
   /* Leaving the page with a panel open: unlock scroll */
-  useEffect(() => () => { clearTimeout(timer.current); if (openRef.current) { openRef.current = false; unlockScroll(); scrim.setOpen(false); scrim.setHidden(true); } }, [scrim]);
+  useEffect(() => () => { clearTimeout(timer.current); if (openRef.current) { openRef.current = false; unlockScroll(); scrim.setOpen(false); scrim.hideLater(0); } }, [scrim]);
 
   const onClick = (e) => {
     if (e.target.closest("[data-close]") || (backdrop && e.target === ref.current)) close();

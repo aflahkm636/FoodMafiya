@@ -23,8 +23,14 @@ export default function Layout() {
   /* One scrim shared by every panel */
   const [scrimHidden, setScrimHidden] = useState(true);
   const [scrimOpen, setScrimOpen] = useState(false);
-  const scrimClick = useRef(null);
-  const scrim = useMemo(() => ({ setHidden: setScrimHidden, setOpen: setScrimOpen, setOnClick: (f) => (scrimClick.current = f) }), []);
+  const scrimClick = useRef(null), scrimTimer = useRef(null);
+  /* The scrim owns its own hide timer (bug 13 fix): showing it cancels a pending hide, so closing one
+     panel and opening another straight after can no longer hide the backdrop behind the new panel. */
+  const scrim = useMemo(() => ({
+    show: (onClick) => { clearTimeout(scrimTimer.current); scrimClick.current = onClick; setScrimHidden(false); },
+    setOpen: setScrimOpen,
+    hideLater: (ms) => { clearTimeout(scrimTimer.current); scrimTimer.current = setTimeout(() => setScrimHidden(true), ms); },
+  }), []);
 
   const burgerRef = useRef(null);
   const menu = useMobileMenu(burgerRef);
