@@ -11,7 +11,7 @@ export default function OrderDrawer({ apiRef }) {
   const panel = usePanel();
   useImperativeHandle(apiRef, () => ({ open: panel.open }), [panel.open]);
   return (
-    <aside className={"drawer" + (panel.isOpen ? " is-open" : "")} id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" {...panel.panelProps}>
+    <aside className={"drawer" + (panel.isOpen ? " is-open" : "")} id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" data-lenis-prevent-touch {...panel.panelProps}>
       <div className="drawer-head">
         <h2 id="drawerTitle">order now</h2>
         <button className="icon-btn" type="button" data-close aria-label="Close"><Icon id="close" /></button>

@@ -164,7 +164,7 @@ function Brand({ brand }) {
 
       {/* Dish detail */}
       <div className={"dish-modal" + (modal.isOpen ? " is-open" : "")} id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" {...modal.panelProps}>
-        <div className="dm-box">
+        <div className="dm-box" data-lenis-prevent-touch>
           <button className="icon-btn dm-close" type="button" data-close aria-label="Close"><Icon id="close" /></button>
           <div className="dm-media"><img id="pmImg" {...(p ? { ...imgProps(p.img, "(min-width: 960px) 490px, 100vw", [600, 900, 1200]), alt: p.name } : { alt: "" })} /></div>
           <div className="dm-body pm-body" id="pmBody">

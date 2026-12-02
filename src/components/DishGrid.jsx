@@ -44,7 +44,7 @@ export function DishModal({ dm }) {
   const img = d ? { ...imgProps(d.photo, "(min-width: 960px) 490px, 100vw", [600, 900, 1200]), alt: d.alt } : { alt: "" };
   return (
     <div className={"dish-modal" + (dm.isOpen ? " is-open" : "")} id="dishModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle" {...dm.panelProps}>
-      <div className="dm-box">
+      <div className="dm-box" data-lenis-prevent-touch>
         <button className="icon-btn dm-close" type="button" data-close aria-label="Close"><Icon id="close" /></button>
         <div className="dm-media"><img id="dmImg" {...img} /></div>
         <div className="dm-body" id="dmBody">

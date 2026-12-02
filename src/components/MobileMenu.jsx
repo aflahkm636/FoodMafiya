@@ -10,7 +10,7 @@ export default function MobileMenu({ menu, onOrder }) {
   let i = 0;
   const item = () => ({ "--i": i++ });
   return (
-    <div className={"mobile-menu" + (isOpen ? " is-open" : "")} id="mobileMenu" hidden={hidden} ref={ref}>
+    <div className={"mobile-menu" + (isOpen ? " is-open" : "")} id="mobileMenu" data-lenis-prevent-touch hidden={hidden} ref={ref}>
       <ul className="mm-links">
         <li><Link to="/" style={item()} onClick={() => close(false)}>home</Link></li>
         {NAV.map((n) => <li key={n.id}><Link to={n.to} state={n.state} style={item()} onClick={() => close(false)}>{n.label}</Link></li>)}

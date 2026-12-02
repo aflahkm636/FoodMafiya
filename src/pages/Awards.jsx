@@ -77,7 +77,7 @@ export default function Awards() {
       </main>
 
       <div className={"dish-modal lightbox" + (lb.isOpen ? " is-open" : "")} id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" {...lb.panelProps}>
-        <div className="dm-box">
+        <div className="dm-box" data-lenis-prevent-touch>
           <button className="icon-btn dm-close" type="button" data-close aria-label="Close"><Icon id="close" /></button>
           <div className="lb-img" id="lbImg">
             {a && (shown.src ? <img src={shown.src} alt={a.title} /> : <Placeholder icon="scroll" label="Certificate image coming soon" style={{ minHeight: 320 }} />)}
