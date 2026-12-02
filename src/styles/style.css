@@ -40,6 +40,9 @@ body {
   background: var(--cream); color: var(--ink);
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
+/* Phones still pan sideways with overflow-x on body alone, so clip each page's
+   content too (the footer already clips). clip, unlike hidden, makes no scroll box. */
+#main { overflow-x: hidden; overflow-x: clip; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -696,7 +699,7 @@ a.info:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .bh-facts { grid-template-columns: 1fr; }
   .page-hero { padding: calc(var(--nav-h) + 40px) 0 48px; }
   .page-hero .doodle { display: none; }
-  .shop-bar { flex-direction: column; align-items: stretch; }
+  .shop-bar { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
   .search { min-width: 0; }
   .hero-ticker { margin-inline: 12px; min-height: 48px; }
   .ht-label { padding: 0 14px; font-size: 13px; }
