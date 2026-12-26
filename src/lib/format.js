@@ -3,8 +3,8 @@
 export const rupee = (n) => "₹" + Number(n).toLocaleString("en-IN");
 
 /* Data files keep paths like "assets/logos/umamie.png" (as in the original site).
-   Routes are nested now (/brand/umamie), so make them root-relative. */
-export const asset = (p) => (/^(https?:)?\/\//.test(p) || p.startsWith("/") ? p : "/" + p);
+   Routes are nested now (/brand/umamie) and GitHub Pages serves under a subpath, so prefix BASE_URL. */
+export const asset = (p) => (/^(https?:)?\/\//.test(p) || p.startsWith("/") ? p : `${import.meta.env.BASE_URL}${p}`);
 
 /* Images: Unsplash serves AVIF/WebP via auto=format */
 const isUnsplash = (u) => String(u).startsWith("https://images.unsplash.com/");

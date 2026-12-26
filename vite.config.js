@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { ALIASES } from "./src/data/data.js";
 import { site, brands } from "./src/data/config.js";
 
@@ -42,7 +42,12 @@ const preview404 = {
   },
 };
 
+/* Base path for GitHub Pages project site (use "/" if deploying to a custom domain or root host) */
+const BASE = "/FoodMafiya/";
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 export default defineConfig(({ isPreview }) => ({
+  base: BASE,
   plugins: [react(), preview404],
   /* npm run preview: behave like the real hosts (unknown address -> 404.html), not like a single-page app */
   appType: isPreview ? "mpa" : "spa",
@@ -61,8 +66,9 @@ export default defineConfig(({ isPreview }) => ({
       /* The app script imports the React runtime chunk (client-*.js). Preload it, so it downloads
          straight away instead of queuing behind the page's images (it delays hydration otherwise). */
       const chunks = readdirSync("dist/assets").filter((f) => /^client-.*\.js$/.test(f));
-      const preload = chunks.map((f) => `<link rel="modulepreload" crossorigin href="/assets/${f}">`).join("");
-      return html.replace(/(<script type="module"[^>]*src="\/assets\/app-[^"]+"[^>]*><\/script>)/, `$1${preload}`);
+      const preload = chunks.map((f) => `<link rel="modulepreload" crossorigin href="${BASE}assets/${f}">`).join("");
+      const appRe = new RegExp(`(<script type="module"[^>]*src="${escapeRe(BASE)}assets/app-[^"]+"[^>]*></script>)`);
+      return html.replace(appRe, `$1${preload}`);
     },
     /* Host config written into dist/, so dist/ can be uploaded to any of the three hosts unchanged */
     onFinished(dir) {
@@ -73,6 +79,13 @@ export default defineConfig(({ isPreview }) => ({
         aliasRules.map((r) => `${r.source}  ${r.destination}  301`).join("\n") + "\n");
       // Vercel (when dist/ itself is deployed)
       writeFileSync(join(dir, "vercel.json"), JSON.stringify({ cleanUrls: true, trailingSlash: false, redirects: aliasRules }, null, 2) + "\n");
+      // GitHub Pages ignores _redirects and vercel.json, so emit static redirect pages for ALIASES
+      for (const r of aliasRules) {
+        const dest = `${BASE.replace(/\/$/, "")}${r.destination}`;
+        const out = join(dir, r.source.replace(/^\//, "") + ".html");
+        mkdirSync(dirname(out), { recursive: true });
+        writeFileSync(out, `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=${dest}"><link rel="canonical" href="${dest}"><title>Redirecting…</title><script>location.replace(${JSON.stringify(dest)} + location.hash)</script></head><body><p>Moved to <a href="${dest}">${dest}</a>.</p></body></html>\n`);
+      }
     },
   },
 }));

@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { waLink, MSG } from "../lib/whatsapp.js";
 import { words } from "../lib/text.js";
 import { usePageMotion } from "../hooks/usePageMotion.js";
+import { asset } from "../lib/format.js";
 import FallbackImg from "../components/FallbackImg.jsx";
 import Seo from "../components/Seo.jsx";
 
@@ -21,7 +22,7 @@ export default function Founder() {
           <div className="wrap founder-grid">
             <figure className="founder-photo reveal-img">
               {/* FOUNDER PHOTO: save it as public/assets/founder.jpg (portrait, 4:5, at least 880 x 1100) */}
-              <FallbackImg src="/assets/founder.jpg" alt="Founder of Food Mafiya Hospitality" width="880" height="1100" icon="people" fallback="founder photo coming soon" />
+              <FallbackImg src={asset("assets/founder.jpg")} alt="Founder of Food Mafiya Hospitality" width="880" height="1100" icon="people" fallback="founder photo coming soon" />
             </figure>
             <div className="founder-copy">
               <p className="eyebrow">our founder</p>

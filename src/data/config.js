@@ -19,7 +19,7 @@ export const FM = (() => {
   const site = {
     name: "Food Mafiya",
     legalName: "Food Mafiya Hospitality Pvt Ltd",
-    url: "https://www.foodmafiya.in/",          // TODO: your real domain (used for SEO + share images)
+    url: "https://aflahkm636.github.io/FoodMafiya/",          // TODO: update when moving to a custom domain (used for SEO + share images)
     email: "umamiepondy@gmail.com",
     phone: "+91 93442 34757",
     phoneHref: "+919344234757",

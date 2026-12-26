@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { NAV, isCurrent } from "./nav.js";
 import { useChrome } from "./ChromeContext.js";
+import { asset } from "../lib/format.js";
 
 export default function Navbar({ page, menuOpen, onBurger, burgerRef }) {
   const { openOrder } = useChrome();
@@ -32,7 +33,7 @@ export default function Navbar({ page, menuOpen, onBurger, burgerRef }) {
     <header className={"nav" + (solid ? " is-solid" : "") + (hiddenNav ? " is-hidden" : "")} id="nav">
       <div className="wrap nav-inner">
         <Link to="/" className="nav-logo" aria-label="Food Mafiya home">
-          <img src="/assets/logos/foodmafiya-nav.png" alt="Food Mafiya Hospitality" width="156" height="50" />
+          <img src={asset("assets/logos/foodmafiya-nav.png")} alt="Food Mafiya Hospitality" width="156" height="50" />
         </Link>
         <nav aria-label="Main"><ul className="nav-links">
           {NAV.map((n) => (
